@@ -1,0 +1,249 @@
+:root {
+  --bg: #f7f5f2;
+  --panel: #ffffff;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9d3ca;
+  --good: #2f9e44;
+  --warn: #db7c26;
+  --bad: #b42318;
+  --accent: #1f4d65;
+  --accent-soft: #eaf2f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 100% 0%, #dceef7 0%, transparent 35%),
+    radial-gradient(circle at 0% 100%, #f9ebe1 0%, transparent 38%),
+    var(--bg);
+  color: var(--ink);
+}
+
+.topbar {
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(120deg, #ffffff 0%, #f4fafc 100%);
+}
+
+.topbar h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.topbar.executive {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-copy {
+  min-width: 280px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filters label {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.kpi {
+  border: 1px solid #dce4ea;
+  border-radius: 10px;
+  padding: 11px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfd 100%);
+}
+
+.kpi .label {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.kpi .value {
+  margin-top: 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.chart-card {
+  border: 1px solid #dde7ed;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.chart-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+thead {
+  background: #f7fafc;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status.Green { color: var(--good); }
+.status.Amber { color: var(--warn); }
+.status.Red { color: var(--bad); }
+
+select {
+  padding: 8px;
+  border: 1px solid #cfd6dc;
+  border-radius: 8px;
+  min-width: 140px;
+  background: #fff;
+}
+
+.issues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.issue-card {
+  background: #fff;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.issue-card:hover {
+  transform: translateY(-1px);
+  border-color: #9db7c9;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+}
+
+.issue-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.issue-rank {
+  color: var(--bad);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.diagnostic {
+  border: 1px solid #d8e1e8;
+  background: #f9fcff;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 140px;
+}
+
+.diagnostic h3 {
+  margin: 0 0 8px;
+}
+
+.diagnostic p {
+  margin: 0 0 8px;
+}
+
+.inline-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 8px;
+  border: 1px solid #cad4dc;
+  background: #fff;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+}
+
+.problem-row {
+  cursor: pointer;
+}
+
+.problem-row:hover {
+  background: #f4f9fc;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 16px;
+  }
+
+  .layout {
+    padding: 12px;
+  }
+
+  table {
+    table-layout: auto;
+  }
+}

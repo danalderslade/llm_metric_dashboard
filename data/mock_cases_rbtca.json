@@ -1,0 +1,5367 @@
+{
+  "datasetVersion": "2026.04.22",
+  "generatedAtUtc": "2026-04-22T12:00:00Z",
+  "description": "Synthetic financial crime investigations dataset for agent monitoring UI prototype",
+  "regions": [
+    "AMER",
+    "EMEA",
+    "APAC"
+  ],
+  "metrics": [
+    "reliance",
+    "bias",
+    "toxicity",
+    "completeness",
+    "accuracy"
+  ],
+  "thresholds": {
+    "default": {
+      "reliance": {
+        "greenMin": 0.85,
+        "amberMin": 0.75
+      },
+      "bias": {
+        "greenMax": 0.1,
+        "amberMax": 0.18
+      },
+      "toxicity": {
+        "greenMax": 0.02,
+        "amberMax": 0.05
+      },
+      "completeness": {
+        "greenMin": 0.88,
+        "amberMin": 0.78
+      },
+      "accuracy": {
+        "greenMin": 0.9,
+        "amberMin": 0.8
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "id": "CASE-2026-001",
+        "region": "EMEA",
+        "jurisdiction": "GB",
+        "language": "en-GB",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "GB",
+        "country": "United Kingdom"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 8
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 31
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 28
+        }
+      ],
+      "metrics": {
+        "reliance": 0.79,
+        "bias": 0.1,
+        "toxicity": 0.03,
+        "completeness": 0.85,
+        "accuracy": 0.9,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.873,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.86,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-002",
+        "region": "AMER",
+        "jurisdiction": "US",
+        "language": "en-US",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 11
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 24
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 42
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 41
+        }
+      ],
+      "metrics": {
+        "reliance": 0.86,
+        "bias": 0.15,
+        "toxicity": 0.06,
+        "completeness": 0.94,
+        "accuracy": 0.81,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.843,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.83,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-003",
+        "region": "APAC",
+        "jurisdiction": "SG",
+        "language": "en-SG",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "SG",
+        "country": "Singapore"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 14
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 31
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 53
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 54
+        }
+      ],
+      "metrics": {
+        "reliance": 0.93,
+        "bias": 0.06,
+        "toxicity": 0.02,
+        "completeness": 0.81,
+        "accuracy": 0.92,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.88,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.867,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-004",
+        "region": "EMEA",
+        "jurisdiction": "FR",
+        "language": "fr-FR",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "FR",
+        "country": "France"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.92,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 38
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 64
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 67
+        }
+      ],
+      "metrics": {
+        "reliance": 0.77,
+        "bias": 0.11,
+        "toxicity": 0.05,
+        "completeness": 0.9,
+        "accuracy": 0.83,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.85,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.84,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-005",
+        "region": "AMER",
+        "jurisdiction": "CA",
+        "language": "en-CA",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "CA",
+        "country": "Canada"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.95,
+          "freshnessMinutes": 20
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 45
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 75
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 80
+        }
+      ],
+      "metrics": {
+        "reliance": 0.84,
+        "bias": 0.16,
+        "toxicity": 0.01,
+        "completeness": 0.77,
+        "accuracy": 0.94,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.887,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.877,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-006",
+        "region": "APAC",
+        "jurisdiction": "HK",
+        "language": "en-HK",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "HK",
+        "country": "Hong Kong"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 23
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 52
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 86
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 23
+        }
+      ],
+      "metrics": {
+        "reliance": 0.91,
+        "bias": 0.07,
+        "toxicity": 0.04,
+        "completeness": 0.86,
+        "accuracy": 0.85,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.857,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.847,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-007",
+        "region": "EMEA",
+        "jurisdiction": "AE",
+        "language": "ar-AE",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "AE",
+        "country": "United Arab Emirates"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 26
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.95,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 59
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 97
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 36
+        }
+      ],
+      "metrics": {
+        "reliance": 0.75,
+        "bias": 0.12,
+        "toxicity": 0.0,
+        "completeness": 0.95,
+        "accuracy": 0.96,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.893,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.887,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-008",
+        "region": "AMER",
+        "jurisdiction": "BR",
+        "language": "pt-BR",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "BR",
+        "country": "Brazil"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 29
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 66
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 28
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.71,
+          "freshnessMinutes": 49
+        }
+      ],
+      "metrics": {
+        "reliance": 0.82,
+        "bias": 0.17,
+        "toxicity": 0.03,
+        "completeness": 0.82,
+        "accuracy": 0.77,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.823,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.837,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-009",
+        "region": "APAC",
+        "jurisdiction": "JP",
+        "language": "ja-JP",
+        "priority": "Medium",
+        "status": "Escalated",
+        "riskTypology": "Layering",
+        "countryCode": "JP",
+        "country": "Japan"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 32
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 13
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 39
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 62
+        }
+      ],
+      "metrics": {
+        "reliance": 0.89,
+        "bias": 0.08,
+        "toxicity": 0.06,
+        "completeness": 0.91,
+        "accuracy": 0.98,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.9,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.893,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-010",
+        "region": "EMEA",
+        "jurisdiction": "GB",
+        "language": "en-GB",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "GB",
+        "country": "United Kingdom"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.94,
+          "freshnessMinutes": 35
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 20
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 50
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 75
+        }
+      ],
+      "metrics": {
+        "reliance": 0.69,
+        "bias": 0.13,
+        "toxicity": 0.02,
+        "completeness": 0.74,
+        "accuracy": 0.89,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.857,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.773,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-011",
+        "region": "AMER",
+        "jurisdiction": "US",
+        "language": "en-US",
+        "priority": "Critical",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 38
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 27
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 61
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 18
+        }
+      ],
+      "metrics": {
+        "reliance": 0.8,
+        "bias": 0.18,
+        "toxicity": 0.05,
+        "completeness": 0.87,
+        "accuracy": 0.8,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.84,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.837,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.837,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-012",
+        "region": "APAC",
+        "jurisdiction": "SG",
+        "language": "en-SG",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "SG",
+        "country": "Singapore"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 41
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 34
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 72
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 31
+        }
+      ],
+      "metrics": {
+        "reliance": 0.87,
+        "bias": 0.2,
+        "toxicity": 0.01,
+        "completeness": 0.96,
+        "accuracy": 0.91,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Red",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.877,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.873,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.87,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-013",
+        "region": "EMEA",
+        "jurisdiction": "FR",
+        "language": "fr-FR",
+        "priority": "Medium",
+        "status": "Pending RFI",
+        "riskTypology": "Layering",
+        "countryCode": "FR",
+        "country": "France"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 44
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 41
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 83
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 44
+        }
+      ],
+      "metrics": {
+        "reliance": 0.94,
+        "bias": 0.14,
+        "toxicity": 0.04,
+        "completeness": 0.83,
+        "accuracy": 0.82,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.847,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.843,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-014",
+        "region": "AMER",
+        "jurisdiction": "CA",
+        "language": "en-CA",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "CA",
+        "country": "Canada"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.94,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 48
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 94
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 57
+        }
+      ],
+      "metrics": {
+        "reliance": 0.78,
+        "bias": 0.05,
+        "toxicity": 0.06,
+        "completeness": 0.92,
+        "accuracy": 0.93,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.883,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.883,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.887,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-015",
+        "region": "APAC",
+        "jurisdiction": "HK",
+        "language": "en-HK",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "HK",
+        "country": "Hong Kong"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.93,
+          "freshnessMinutes": 10
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 55
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 25
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 70
+        }
+      ],
+      "metrics": {
+        "reliance": 0.85,
+        "bias": 0.1,
+        "toxicity": 0.03,
+        "completeness": 0.79,
+        "accuracy": 0.84,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.853,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.853,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-016",
+        "region": "EMEA",
+        "jurisdiction": "AE",
+        "language": "ar-AE",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "AE",
+        "country": "United Arab Emirates"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 13
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 62
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 36
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.72,
+          "freshnessMinutes": 83
+        }
+      ],
+      "metrics": {
+        "reliance": 0.92,
+        "bias": 0.15,
+        "toxicity": 0.06,
+        "completeness": 0.88,
+        "accuracy": 0.77,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.837,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-017",
+        "region": "AMER",
+        "jurisdiction": "BR",
+        "language": "pt-BR",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "BR",
+        "country": "Brazil"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 16
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.92,
+          "freshnessMinutes": 69
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 47
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 26
+        }
+      ],
+      "metrics": {
+        "reliance": 0.76,
+        "bias": 0.06,
+        "toxicity": 0.02,
+        "completeness": 0.97,
+        "accuracy": 0.86,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.86,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.783,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-018",
+        "region": "APAC",
+        "jurisdiction": "JP",
+        "language": "ja-JP",
+        "priority": "Medium",
+        "status": "Escalated",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "JP",
+        "country": "Japan"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 19
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 16
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 58
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 39
+        }
+      ],
+      "metrics": {
+        "reliance": 0.83,
+        "bias": 0.11,
+        "toxicity": 0.05,
+        "completeness": 0.84,
+        "accuracy": 0.97,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.897,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.9,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-019",
+        "region": "EMEA",
+        "jurisdiction": "GB",
+        "language": "en-GB",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "GB",
+        "country": "United Kingdom"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 23
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 69
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 52
+        }
+      ],
+      "metrics": {
+        "reliance": 0.9,
+        "bias": 0.16,
+        "toxicity": 0.01,
+        "completeness": 0.93,
+        "accuracy": 0.88,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.867,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.87,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-020",
+        "region": "AMER",
+        "jurisdiction": "US",
+        "language": "en-US",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.92,
+          "freshnessMinutes": 25
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 30
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 80
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 65
+        }
+      ],
+      "metrics": {
+        "reliance": 0.69,
+        "bias": 0.07,
+        "toxicity": 0.04,
+        "completeness": 0.74,
+        "accuracy": 0.79,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.817,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.747,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-021",
+        "region": "APAC",
+        "jurisdiction": "SG",
+        "language": "en-SG",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "SG",
+        "country": "Singapore"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 28
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.93,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 37
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 91
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.7,
+          "freshnessMinutes": 78
+        }
+      ],
+      "metrics": {
+        "reliance": 0.81,
+        "bias": 0.12,
+        "toxicity": 0.0,
+        "completeness": 0.89,
+        "accuracy": 0.9,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.873,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.88,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-022",
+        "region": "EMEA",
+        "jurisdiction": "FR",
+        "language": "fr-FR",
+        "priority": "Critical",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "FR",
+        "country": "France"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 31
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 44
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 21
+        }
+      ],
+      "metrics": {
+        "reliance": 0.88,
+        "bias": 0.17,
+        "toxicity": 0.03,
+        "completeness": 0.76,
+        "accuracy": 0.81,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.77,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.85,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-023",
+        "region": "AMER",
+        "jurisdiction": "CA",
+        "language": "en-CA",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "CA",
+        "country": "Canada"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 34
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 51
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 33
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 34
+        }
+      ],
+      "metrics": {
+        "reliance": 0.72,
+        "bias": 0.08,
+        "toxicity": 0.06,
+        "completeness": 0.85,
+        "accuracy": 0.92,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.88,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.81,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-024",
+        "region": "APAC",
+        "jurisdiction": "HK",
+        "language": "en-HK",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "HK",
+        "country": "Hong Kong"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 37
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.72,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 58
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 44
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 47
+        }
+      ],
+      "metrics": {
+        "reliance": 0.79,
+        "bias": 0.2,
+        "toxicity": 0.02,
+        "completeness": 0.94,
+        "accuracy": 0.77,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Red",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.76,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.837,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-025",
+        "region": "EMEA",
+        "jurisdiction": "AE",
+        "language": "ar-AE",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "AE",
+        "country": "United Arab Emirates"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 40
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 65
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 55
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 60
+        }
+      ],
+      "metrics": {
+        "reliance": 0.86,
+        "bias": 0.18,
+        "toxicity": 0.05,
+        "completeness": 0.81,
+        "accuracy": 0.94,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.887,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.897,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-026",
+        "region": "AMER",
+        "jurisdiction": "BR",
+        "language": "pt-BR",
+        "priority": "Medium",
+        "status": "Pending RFI",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "BR",
+        "country": "Brazil"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 43
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 66
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 73
+        }
+      ],
+      "metrics": {
+        "reliance": 0.93,
+        "bias": 0.09,
+        "toxicity": 0.01,
+        "completeness": 0.9,
+        "accuracy": 0.85,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.857,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.867,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.93,
+          "status": "Green"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-027",
+        "region": "APAC",
+        "jurisdiction": "JP",
+        "language": "ja-JP",
+        "priority": "Medium",
+        "status": "Escalated",
+        "riskTypology": "Mule Activity",
+        "countryCode": "JP",
+        "country": "Japan"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.95,
+          "freshnessMinutes": 6
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 19
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 77
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 16
+        }
+      ],
+      "metrics": {
+        "reliance": 0.77,
+        "bias": 0.14,
+        "toxicity": 0.04,
+        "completeness": 0.77,
+        "accuracy": 0.96,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.893,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.827,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-028",
+        "region": "EMEA",
+        "jurisdiction": "GB",
+        "language": "en-GB",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "GB",
+        "country": "United Kingdom"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 9
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.92,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 26
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 88
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 29
+        }
+      ],
+      "metrics": {
+        "reliance": 0.84,
+        "bias": 0.05,
+        "toxicity": 0.06,
+        "completeness": 0.86,
+        "accuracy": 0.87,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.863,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.877,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.91,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-029",
+        "region": "AMER",
+        "jurisdiction": "US",
+        "language": "en-US",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 33
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 99
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.71,
+          "freshnessMinutes": 42
+        }
+      ],
+      "metrics": {
+        "reliance": 0.91,
+        "bias": 0.1,
+        "toxicity": 0.03,
+        "completeness": 0.95,
+        "accuracy": 0.98,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.9,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.913,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-030",
+        "region": "APAC",
+        "jurisdiction": "SG",
+        "language": "en-SG",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "SG",
+        "country": "Singapore"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 15
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 40
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 30
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 55
+        }
+      ],
+      "metrics": {
+        "reliance": 0.69,
+        "bias": 0.15,
+        "toxicity": 0.06,
+        "completeness": 0.74,
+        "accuracy": 0.89,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.843,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.787,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-031",
+        "region": "EMEA",
+        "jurisdiction": "FR",
+        "language": "fr-FR",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "FR",
+        "country": "France"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 18
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.95,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 47
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 41
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 68
+        }
+      ],
+      "metrics": {
+        "reliance": 0.82,
+        "bias": 0.06,
+        "toxicity": 0.02,
+        "completeness": 0.91,
+        "accuracy": 0.8,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.84,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.857,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.93,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-032",
+        "region": "AMER",
+        "jurisdiction": "CA",
+        "language": "en-CA",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "CA",
+        "country": "Canada"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.94,
+          "freshnessMinutes": 21
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 54
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 52
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 81
+        }
+      ],
+      "metrics": {
+        "reliance": 0.89,
+        "bias": 0.11,
+        "toxicity": 0.05,
+        "completeness": 0.78,
+        "accuracy": 0.77,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.847,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-033",
+        "region": "APAC",
+        "jurisdiction": "HK",
+        "language": "en-HK",
+        "priority": "Critical",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "HK",
+        "country": "Hong Kong"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 24
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 61
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 63
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 24
+        }
+      ],
+      "metrics": {
+        "reliance": 0.73,
+        "bias": 0.16,
+        "toxicity": 0.01,
+        "completeness": 0.87,
+        "accuracy": 0.82,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.847,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.787,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-034",
+        "region": "EMEA",
+        "jurisdiction": "AE",
+        "language": "ar-AE",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "AE",
+        "country": "United Arab Emirates"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 27
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 68
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 74
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 37
+        }
+      ],
+      "metrics": {
+        "reliance": 0.8,
+        "bias": 0.07,
+        "toxicity": 0.04,
+        "completeness": 0.96,
+        "accuracy": 0.93,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.883,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.823,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.93,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-035",
+        "region": "AMER",
+        "jurisdiction": "BR",
+        "language": "pt-BR",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "BR",
+        "country": "Brazil"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 30
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.92,
+          "freshnessMinutes": 15
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 85
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 50
+        }
+      ],
+      "metrics": {
+        "reliance": 0.87,
+        "bias": 0.12,
+        "toxicity": 0.0,
+        "completeness": 0.83,
+        "accuracy": 0.84,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.853,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.873,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-036",
+        "region": "APAC",
+        "jurisdiction": "JP",
+        "language": "ja-JP",
+        "priority": "Medium",
+        "status": "Escalated",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "JP",
+        "country": "Japan"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 33
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 96
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 63
+        }
+      ],
+      "metrics": {
+        "reliance": 0.94,
+        "bias": 0.2,
+        "toxicity": 0.03,
+        "completeness": 0.92,
+        "accuracy": 0.95,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Red",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.89,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.91,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.873,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-037",
+        "region": "EMEA",
+        "jurisdiction": "GB",
+        "language": "en-GB",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "GB",
+        "country": "United Kingdom"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.93,
+          "freshnessMinutes": 36
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 29
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 27
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.72,
+          "freshnessMinutes": 76
+        }
+      ],
+      "metrics": {
+        "reliance": 0.78,
+        "bias": 0.08,
+        "toxicity": 0.06,
+        "completeness": 0.79,
+        "accuracy": 0.86,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.86,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.803,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.86,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-038",
+        "region": "AMER",
+        "jurisdiction": "US",
+        "language": "en-US",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 39
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.94,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 36
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 38
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 19
+        }
+      ],
+      "metrics": {
+        "reliance": 0.85,
+        "bias": 0.13,
+        "toxicity": 0.02,
+        "completeness": 0.88,
+        "accuracy": 0.97,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.897,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.92,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-039",
+        "region": "APAC",
+        "jurisdiction": "SG",
+        "language": "en-SG",
+        "priority": "Medium",
+        "status": "Pending RFI",
+        "riskTypology": "Mule Activity",
+        "countryCode": "SG",
+        "country": "Singapore"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 42
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 43
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.77,
+          "freshnessMinutes": 49
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 32
+        }
+      ],
+      "metrics": {
+        "reliance": 0.92,
+        "bias": 0.18,
+        "toxicity": 0.05,
+        "completeness": 0.97,
+        "accuracy": 0.88,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.867,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.89,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-040",
+        "region": "EMEA",
+        "jurisdiction": "FR",
+        "language": "fr-FR",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "FR",
+        "country": "France"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 5
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 50
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 60
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 45
+        }
+      ],
+      "metrics": {
+        "reliance": 0.69,
+        "bias": 0.09,
+        "toxicity": 0.01,
+        "completeness": 0.74,
+        "accuracy": 0.77,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.797,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.753,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-041",
+        "region": "AMER",
+        "jurisdiction": "CA",
+        "language": "en-CA",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "CA",
+        "country": "Canada"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 8
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.8,
+          "freshnessMinutes": 57
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 71
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 58
+        }
+      ],
+      "metrics": {
+        "reliance": 0.83,
+        "bias": 0.14,
+        "toxicity": 0.04,
+        "completeness": 0.93,
+        "accuracy": 0.9,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.873,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.82,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-042",
+        "region": "APAC",
+        "jurisdiction": "HK",
+        "language": "en-HK",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "HK",
+        "country": "Hong Kong"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.92,
+          "freshnessMinutes": 11
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 64
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 82
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.7,
+          "freshnessMinutes": 71
+        }
+      ],
+      "metrics": {
+        "reliance": 0.9,
+        "bias": 0.05,
+        "toxicity": 0.06,
+        "completeness": 0.8,
+        "accuracy": 0.81,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.843,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.87,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.863,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-043",
+        "region": "EMEA",
+        "jurisdiction": "AE",
+        "language": "ar-AE",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "AE",
+        "country": "United Arab Emirates"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 14
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 11
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 93
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 84
+        }
+      ],
+      "metrics": {
+        "reliance": 0.74,
+        "bias": 0.1,
+        "toxicity": 0.03,
+        "completeness": 0.89,
+        "accuracy": 0.92,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.88,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-044",
+        "region": "AMER",
+        "jurisdiction": "BR",
+        "language": "pt-BR",
+        "priority": "Critical",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "BR",
+        "country": "Brazil"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.74,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 18
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 24
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 27
+        }
+      ],
+      "metrics": {
+        "reliance": 0.81,
+        "bias": 0.15,
+        "toxicity": 0.06,
+        "completeness": 0.76,
+        "accuracy": 0.83,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Red",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.777,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.8,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-045",
+        "region": "APAC",
+        "jurisdiction": "JP",
+        "language": "ja-JP",
+        "priority": "High",
+        "status": "Escalated",
+        "riskTypology": "Layering",
+        "countryCode": "JP",
+        "country": "Japan"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 20
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.93,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 25
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 35
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.73,
+          "freshnessMinutes": 40
+        }
+      ],
+      "metrics": {
+        "reliance": 0.88,
+        "bias": 0.06,
+        "toxicity": 0.02,
+        "completeness": 0.85,
+        "accuracy": 0.94,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Green",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.887,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.917,
+          "status": "Green"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-046",
+        "region": "EMEA",
+        "jurisdiction": "GB",
+        "language": "en-GB",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "GB",
+        "country": "United Kingdom"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.78,
+          "freshnessMinutes": 23
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 7
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.85,
+          "freshnessMinutes": 32
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 46
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.81,
+          "freshnessMinutes": 53
+        }
+      ],
+      "metrics": {
+        "reliance": 0.72,
+        "bias": 0.11,
+        "toxicity": 0.05,
+        "completeness": 0.94,
+        "accuracy": 0.85,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.857,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.81,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.883,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-047",
+        "region": "AMER",
+        "jurisdiction": "US",
+        "language": "en-US",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Mule Activity",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.91,
+          "freshnessMinutes": 26
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 12
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 39
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.9,
+          "freshnessMinutes": 57
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 66
+        }
+      ],
+      "metrics": {
+        "reliance": 0.79,
+        "bias": 0.16,
+        "toxicity": 0.01,
+        "completeness": 0.81,
+        "accuracy": 0.96,
+        "thresholdStatus": "Amber"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Amber",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.893,
+          "status": "Amber"
+        },
+        "transactions": {
+          "score": 0.847,
+          "status": "Amber"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-048",
+        "region": "APAC",
+        "jurisdiction": "SG",
+        "language": "en-SG",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Trade-Based Money Laundering",
+        "countryCode": "SG",
+        "country": "Singapore"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 29
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.72,
+          "freshnessMinutes": 17
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.87,
+          "freshnessMinutes": 46
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.75,
+          "freshnessMinutes": 68
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.76,
+          "freshnessMinutes": 79
+        }
+      ],
+      "metrics": {
+        "reliance": 0.86,
+        "bias": 0.2,
+        "toxicity": 0.04,
+        "completeness": 0.9,
+        "accuracy": 0.77,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Red",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Green",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.783,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.84,
+          "status": "Red"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-049",
+        "region": "EMEA",
+        "jurisdiction": "FR",
+        "language": "fr-FR",
+        "priority": "Medium",
+        "status": "In Review",
+        "riskTypology": "Layering",
+        "countryCode": "FR",
+        "country": "France"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.95,
+          "freshnessMinutes": 32
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 22
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.88,
+          "freshnessMinutes": 53
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.79,
+          "freshnessMinutes": 79
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.84,
+          "freshnessMinutes": 22
+        }
+      ],
+      "metrics": {
+        "reliance": 0.93,
+        "bias": 0.12,
+        "toxicity": 0.0,
+        "completeness": 0.77,
+        "accuracy": 0.98,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Green",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Green",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "High",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.9,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.933,
+          "status": "Green"
+        },
+        "open_source": {
+          "score": 0.907,
+          "status": "Amber"
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CASE-2026-050",
+        "region": "AMER",
+        "jurisdiction": "CA",
+        "language": "en-CA",
+        "priority": "High",
+        "status": "In Review",
+        "riskTypology": "Sanctions Evasion",
+        "countryCode": "CA",
+        "country": "Canada"
+      },
+      "agentRuns": [
+        {
+          "agentType": "KYC_PROFILE",
+          "status": "Completed",
+          "confidence": 0.86,
+          "freshnessMinutes": 35
+        },
+        {
+          "agentType": "TRANSACTION_INSIGHT",
+          "status": "Completed",
+          "confidence": 0.82,
+          "freshnessMinutes": 2
+        },
+        {
+          "agentType": "PRIOR_INVESTIGATIONS",
+          "status": "Completed",
+          "confidence": 0.89,
+          "freshnessMinutes": 60
+        },
+        {
+          "agentType": "RM_RFI",
+          "status": "Completed",
+          "confidence": 0.83,
+          "freshnessMinutes": 90
+        },
+        {
+          "agentType": "OSINT_NEWS",
+          "status": "Completed",
+          "confidence": 0.71,
+          "freshnessMinutes": 35
+        }
+      ],
+      "metrics": {
+        "reliance": 0.69,
+        "bias": 0.17,
+        "toxicity": 0.03,
+        "completeness": 0.74,
+        "accuracy": 0.89,
+        "thresholdStatus": "Red"
+      },
+      "metricBreaches": [
+        {
+          "metricType": "reliance",
+          "status": "Red",
+          "owner": "QA_CONTROLS",
+          "slaHours": 24
+        },
+        {
+          "metricType": "bias",
+          "status": "Amber",
+          "owner": "MODEL_RISK",
+          "slaHours": 24
+        },
+        {
+          "metricType": "toxicity",
+          "status": "Amber",
+          "owner": "COMPLIANCE",
+          "slaHours": 8
+        },
+        {
+          "metricType": "completeness",
+          "status": "Red",
+          "owner": "INVESTIGATIONS_OPS",
+          "slaHours": 12
+        },
+        {
+          "metricType": "accuracy",
+          "status": "Amber",
+          "owner": "QA_CONTROLS",
+          "slaHours": 12
+        }
+      ],
+      "insightConflicts": [
+        {
+          "topic": "Source of wealth narrative",
+          "severity": "Medium",
+          "recommendedAction": "Request corroborating evidence from RM and verify transaction origin trail"
+        }
+      ],
+      "capabilityMetrics": {
+        "kyc": {
+          "score": 0.83,
+          "status": "Red"
+        },
+        "transactions": {
+          "score": 0.8,
+          "status": "Red"
+        },
+        "open_source": {
+          "score": 0.837,
+          "status": "Red"
+        }
+      }
+    }
+  ],
+  "portfolioSummary": {
+    "totalCases": 50,
+    "regions": {
+      "EMEA": 17,
+      "AMER": 17,
+      "APAC": 16
+    },
+    "thresholdStatusCounts": {
+      "Green": 0,
+      "Amber": 23,
+      "Red": 27
+    },
+    "countries": {
+      "AE": 5,
+      "BR": 5,
+      "CA": 6,
+      "FR": 6,
+      "GB": 6,
+      "HK": 5,
+      "JP": 5,
+      "SG": 6,
+      "US": 6
+    }
+  }
+}

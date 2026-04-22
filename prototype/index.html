@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Performance Command Center</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar executive">
+    <div class="hero-copy">
+      <h1>LLM Investigations Performance Command Center</h1>
+      <p>4-week executive performance summary with dynamic diagnostics and action planning</p>
+    </div>
+    <div class="filters">
+      <label for="regionFilter">Region</label>
+      <select id="regionFilter">
+        <option value="GLOBAL">Global</option>
+        <option value="EMEA">EMEA</option>
+        <option value="AMER">AMER</option>
+        <option value="APAC">APAC</option>
+      </select>
+      <label for="countryFilter">Country</label>
+      <select id="countryFilter">
+        <option value="ALL">All countries</option>
+      </select>
+      <label for="capabilityFilter">Capability</label>
+      <select id="capabilityFilter">
+        <option value="ALL">All capabilities</option>
+        <option value="kyc">KYC</option>
+        <option value="transactions">Transactions</option>
+        <option value="open_source">Open Source</option>
+      </select>
+      <label for="statusFilter">Threshold</label>
+      <select id="statusFilter">
+        <option value="ALL">All</option>
+        <option value="Red">Red only</option>
+        <option value="Amber">Amber only</option>
+        <option value="FAILED">Amber + Red</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="executive-summary-panel">
+      <h2>Executive Summary (Last 4 Weeks)</h2>
+      <div id="kpi-grid" class="kpi-grid"></div>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>4-Week RBTCA Trend</h3>
+          <canvas id="trendChart"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>Regional Case Mix and Failed Cases</h3>
+          <canvas id="regionalPieChart"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="issues-panel">
+      <h2>Top 5 Things That Did Not Go Well</h2>
+      <div id="topIssues" class="issues-grid"></div>
+      <h3>Action Plan</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Immediate Action</th>
+            <th>Owner</th>
+            <th>SLA</th>
+          </tr>
+        </thead>
+        <tbody id="actionPlanBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="metrics-panel">
+      <h2>Metric Breakdown and What Is Going Wrong</h2>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>Failure Count by Metric</h3>
+          <canvas id="metricFailureChart"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>Failure Severity by Metric</h3>
+          <canvas id="metricSeverityChart"></canvas>
+        </article>
+      </div>
+      <h3>Cases Not Passing Thresholds</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Region</th>
+            <th>Country</th>
+            <th>Capability</th>
+            <th>Overall Status</th>
+            <th>Primary Failing Metric</th>
+            <th>Why It Is Failing</th>
+            <th>What To Do Next</th>
+          </tr>
+        </thead>
+        <tbody id="problemCaseBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="diagnostic-panel">
+      <h2>Interactive Root Cause and Remediation</h2>
+      <p class="muted">Click an issue card, pie segment, metric bar, or table row to update this panel.</p>
+      <div id="diagnosticDetails" class="diagnostic"></div>
+    </section>
+  </main>
+</body>
+</html>
