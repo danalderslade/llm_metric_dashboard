@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>LLM Performance Command Center</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20260422b" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20260422b" defer></script>
 </head>
 <body>
   <header class="topbar executive">
@@ -15,6 +21,8 @@
       <p>4-week executive performance summary with dynamic diagnostics and action planning</p>
     </div>
     <div class="filters">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+      <button id="densityToggle" class="theme-toggle" type="button" aria-label="Toggle dashboard density">Compact mode</button>
       <label for="regionFilter">Region</label>
       <select id="regionFilter">
         <option value="GLOBAL">Global</option>
@@ -63,7 +71,8 @@
       <h2>Top 5 Things That Did Not Go Well</h2>
       <div id="topIssues" class="issues-grid"></div>
       <h3>Action Plan</h3>
-      <table>
+      <div id="actionPlanTools" class="table-tools"></div>
+      <table id="actionPlanTable">
         <thead>
           <tr>
             <th>Issue</th>
@@ -89,7 +98,8 @@
         </article>
       </div>
       <h3>Cases Not Passing Thresholds</h3>
-      <table>
+      <div id="problemCaseTools" class="table-tools"></div>
+      <table id="problemCaseTable">
         <thead>
           <tr>
             <th>Case</th>

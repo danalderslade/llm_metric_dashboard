@@ -21,14 +21,14 @@ const METRIC_LABELS = {
 };
 
 const COLORS = {
-  Green: '#2f9e44',
-  Amber: '#db7c26',
-  Red: '#b42318',
-  reliance: '#1f4d65',
-  bias: '#c06f1a',
-  toxicity: '#b42318',
-  completeness: '#2f9e44',
-  accuracy: '#1864ab'
+  Green: '#25343f',
+  Amber: '#ff9b51',
+  Red: '#d97637',
+  reliance: '#25343f',
+  bias: '#ff9b51',
+  toxicity: '#d97637',
+  completeness: '#bfc9d1',
+  accuracy: '#25343f'
 };
 
 const THRESHOLDS = {
@@ -77,6 +77,11 @@ let regionalPieChart;
 let metricFailureChart;
 let metricSeverityChart;
 
+const tableState = {
+  actionPlanTable: { search: '', filterValue: 'ALL', sortColumn: null, sortDir: 1 },
+  problemCaseTable: { search: '', filterValue: 'ALL', sortColumn: null, sortDir: 1 }
+};
+
 const state = {
   casesData: null,
   tsData: null,
@@ -85,8 +90,80 @@ const state = {
   capability: 'ALL',
   statusFilter: 'FAILED',
   selectedMetric: null,
-  selectedIssueId: null
+  selectedIssueId: null,
+  theme: 'light',
+  density: 'cozy'
 };
+
+function cssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
+function chartBaseOptions() {
+  return {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          color: cssVar('--ink')
+        }
+      }
+    }
+  };
+}
+
+function chartAxisOptions({ stacked = false, yMin = undefined, yMax = undefined } = {}) {
+  return {
+    x: {
+      stacked,
+      ticks: { color: cssVar('--muted') },
+      grid: { color: cssVar('--line') }
+    },
+    y: {
+      stacked,
+      min: yMin,
+      max: yMax,
+      ticks: { color: cssVar('--muted') },
+      grid: { color: cssVar('--line') }
+    }
+  };
+}
+
+function applyTheme(theme) {
+  document.body.setAttribute('data-theme', theme);
+  state.theme = theme;
+  localStorage.setItem('dashboard-theme', theme);
+  const toggle = document.getElementById('themeToggle');
+  if (toggle) {
+    toggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+}
+
+function applyDensity(density) {
+  document.body.setAttribute('data-density', density);
+  state.density = density;
+  localStorage.setItem('dashboard-density', density);
+  const toggle = document.getElementById('densityToggle');
+  if (toggle) {
+    toggle.textContent = density === 'compact' ? 'Cozy mode' : 'Compact mode';
+  }
+}
+
+function initTheme() {
+  const persisted = localStorage.getItem('dashboard-theme');
+  if (persisted === 'light' || persisted === 'dark') {
+    applyTheme(persisted);
+    return;
+  }
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+}
+
+function initPresentation() {
+  const savedDensity = localStorage.getItem('dashboard-density');
+  applyDensity(savedDensity === 'compact' ? 'compact' : 'cozy');
+}
 
 async function loadData() {
   const [caseRes, tsRes] = await Promise.all([
@@ -224,9 +301,8 @@ function renderTrendChart() {
     type: 'line',
     data: { labels, datasets },
     options: {
-      responsive: true,
-      plugins: { legend: { position: 'bottom' } },
-      scales: { y: { min: 0, max: 1 } }
+      ...chartBaseOptions(),
+      scales: chartAxisOptions({ yMin: 0, yMax: 1 })
     }
   });
 }
@@ -280,20 +356,24 @@ function renderRegionalPieChart() {
         {
           label: 'Cases Worked',
           data: labels.map((r) => allCounts[r]),
-          backgroundColor: ['#9ec5d7', '#ffd8a8', '#b2f2bb'],
+          backgroundColor: ['#bfc9d1', '#eaefef', '#25343f', '#bfc9d1', '#eaefef'],
           borderWidth: 1
         },
         {
           label: 'Failed Threshold',
           data: labels.map((r) => failedCounts[r]),
-          backgroundColor: ['#1f4d65', '#db7c26', '#b42318'],
+          backgroundColor: ['#ff9b51', '#d97637', '#25343f', '#ff9b51', '#d97637'],
           borderWidth: 1
         }
       ]
     },
     options: {
+      ...chartBaseOptions(),
       plugins: {
-        legend: { position: 'bottom' },
+        legend: {
+          position: 'bottom',
+          labels: { color: cssVar('--ink') }
+        },
         tooltip: { mode: 'index', intersect: false }
       },
       onClick: (_evt, elements) => {
@@ -487,7 +567,9 @@ function renderMetricCharts(filteredCases) {
       ]
     },
     options: {
+      ...chartBaseOptions(),
       plugins: { legend: { display: false } },
+      scales: chartAxisOptions(),
       onClick: (_evt, elements) => {
         if (!elements.length) return;
         const metric = activeMetrics[elements[0].index];
@@ -524,8 +606,8 @@ function renderMetricCharts(filteredCases) {
       ]
     },
     options: {
-      plugins: { legend: { position: 'bottom' } },
-      scales: { x: { stacked: true }, y: { stacked: true } }
+      ...chartBaseOptions(),
+      scales: chartAxisOptions({ stacked: true })
     }
   });
 }
@@ -621,11 +703,167 @@ function renderDiagnostic(payload) {
   `;
 }
 
+function ensureTableControls(config) {
+  const tools = document.getElementById(config.toolsId);
+  if (!tools || tools.dataset.initialized === 'true') return;
+
+  tools.innerHTML = `
+    <input id="${config.tableId}-search" type="text" placeholder="Search table..." />
+    <select id="${config.tableId}-filter">
+      <option value="ALL">All ${config.filterLabel}</option>
+    </select>
+    <button id="${config.tableId}-clear" type="button">Clear</button>
+    <span id="${config.tableId}-count" class="row-count"></span>
+  `;
+
+  const searchInput = document.getElementById(`${config.tableId}-search`);
+  const filterSelect = document.getElementById(`${config.tableId}-filter`);
+  const clearBtn = document.getElementById(`${config.tableId}-clear`);
+
+  searchInput.addEventListener('input', () => {
+    tableState[config.tableId].search = searchInput.value;
+    applyTableFeatures(config);
+  });
+
+  filterSelect.addEventListener('change', () => {
+    tableState[config.tableId].filterValue = filterSelect.value;
+    applyTableFeatures(config);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    tableState[config.tableId] = { search: '', filterValue: 'ALL', sortColumn: null, sortDir: 1 };
+    searchInput.value = '';
+    filterSelect.value = 'ALL';
+    applyTableFeatures(config);
+  });
+
+  tools.dataset.initialized = 'true';
+}
+
+function parseSortableValue(text) {
+  const cleaned = text.trim().replace(/[,%]/g, '');
+  const maybeNum = Number(cleaned);
+  if (!Number.isNaN(maybeNum) && cleaned !== '') return maybeNum;
+  return text.trim().toLowerCase();
+}
+
+function applyTableFeatures(config) {
+  const table = document.getElementById(config.tableId);
+  if (!table) return;
+  const tbody = table.querySelector('tbody');
+  if (!tbody) return;
+
+  ensureTableControls(config);
+
+  const headerCells = Array.from(table.querySelectorAll('thead th'));
+  headerCells.forEach((th, idx) => {
+    th.classList.add('sortable');
+    if (!th.dataset.sortBound) {
+      th.addEventListener('click', () => {
+        const stateForTable = tableState[config.tableId];
+        if (stateForTable.sortColumn === idx) {
+          stateForTable.sortDir *= -1;
+        } else {
+          stateForTable.sortColumn = idx;
+          stateForTable.sortDir = 1;
+        }
+        applyTableFeatures(config);
+      });
+      th.dataset.sortBound = 'true';
+    }
+  });
+
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  const stateForTable = tableState[config.tableId];
+  const searchTerm = stateForTable.search.trim().toLowerCase();
+
+  const filterSelect = document.getElementById(`${config.tableId}-filter`);
+  const currentFilterValue = stateForTable.filterValue;
+
+  const uniqueFilterValues = Array.from(
+    new Set(
+      rows
+        .map((row) => row.cells[config.filterColumnIndex]?.textContent.trim())
+        .filter(Boolean)
+    )
+  ).sort((a, b) => a.localeCompare(b));
+
+  if (filterSelect) {
+    filterSelect.innerHTML = `<option value="ALL">All ${config.filterLabel}</option>${uniqueFilterValues
+      .map((v) => `<option value="${v}">${v}</option>`)
+      .join('')}`;
+    filterSelect.value = uniqueFilterValues.includes(currentFilterValue) ? currentFilterValue : 'ALL';
+    stateForTable.filterValue = filterSelect.value;
+  }
+
+  let workingRows = rows.filter((row) => {
+    const text = row.textContent.toLowerCase();
+    const matchesSearch = !searchTerm || text.includes(searchTerm);
+    const filterCell = row.cells[config.filterColumnIndex]?.textContent.trim() || '';
+    const matchesFilter = stateForTable.filterValue === 'ALL' || filterCell === stateForTable.filterValue;
+    return matchesSearch && matchesFilter;
+  });
+
+  if (stateForTable.sortColumn !== null) {
+    const col = stateForTable.sortColumn;
+    const dir = stateForTable.sortDir;
+    workingRows = workingRows.sort((a, b) => {
+      const av = parseSortableValue(a.cells[col]?.textContent || '');
+      const bv = parseSortableValue(b.cells[col]?.textContent || '');
+      if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+      return String(av).localeCompare(String(bv)) * dir;
+    });
+  }
+
+  rows.forEach((row) => {
+    row.style.display = 'none';
+  });
+  workingRows.forEach((row) => {
+    row.style.display = '';
+    tbody.appendChild(row);
+  });
+
+  const countNode = document.getElementById(`${config.tableId}-count`);
+  if (countNode) {
+    countNode.textContent = `${workingRows.length}/${rows.length} rows`;
+  }
+}
+
+function applyAllTableFeatures() {
+  applyTableFeatures({
+    tableId: 'actionPlanTable',
+    toolsId: 'actionPlanTools',
+    filterColumnIndex: 2,
+    filterLabel: 'Owners'
+  });
+
+  applyTableFeatures({
+    tableId: 'problemCaseTable',
+    toolsId: 'problemCaseTools',
+    filterColumnIndex: 4,
+    filterLabel: 'Statuses'
+  });
+}
+
 function bindFilters() {
+  const themeToggle = document.getElementById('themeToggle');
+  const densityToggle = document.getElementById('densityToggle');
   const regionFilter = document.getElementById('regionFilter');
   const countryFilter = document.getElementById('countryFilter');
   const capabilityFilter = document.getElementById('capabilityFilter');
   const statusFilter = document.getElementById('statusFilter');
+
+  themeToggle.addEventListener('click', () => {
+    const next = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    rerender();
+  });
+
+  densityToggle.addEventListener('click', () => {
+    const next = state.density === 'compact' ? 'cozy' : 'compact';
+    applyDensity(next);
+    rerender();
+  });
 
   regionFilter.addEventListener('change', () => {
     state.region = regionFilter.value;
@@ -675,6 +913,11 @@ function populateCountryFilterOptions() {
 }
 
 function rerender() {
+  const layout = document.querySelector('.layout');
+  if (layout) {
+    layout.classList.add('layout-updating');
+  }
+
   const filteredCases = getFilteredCases();
   renderKpis(filteredCases);
   renderTrendChart();
@@ -682,10 +925,17 @@ function rerender() {
   renderTopIssues(filteredCases);
   renderMetricCharts(filteredCases);
   renderProblemCasesTable(filteredCases);
+  applyAllTableFeatures();
+
+  if (layout) {
+    requestAnimationFrame(() => layout.classList.remove('layout-updating'));
+  }
 }
 
 async function init() {
   try {
+    initTheme();
+    initPresentation();
     const [casesData, tsData] = await loadData();
     state.casesData = casesData;
     state.tsData = tsData;
